@@ -1,0 +1,781 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XYZ 5-Star Restaurant</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-main: #000000;
+            --bg-surface: #0a0a0a;
+            --gold: #c5a880;
+            --gold-gradient: linear-gradient(135deg, #e5c088 0%, #a37c3f 100%);
+            --text-primary: #ffffff;
+            --text-secondary: #8c8c8c;
+            --border-color: rgba(197, 168, 128, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo-nav {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-decoration: none;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .hero-section {
+            height: 55vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.95)), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1974&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .categories-nav {
+            position: sticky;
+            top: 80px;
+            background: var(--bg-main);
+            padding: 20px 0;
+            z-index: 999;
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .categories-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .cat-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 10px 24px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            border-color: var(--gold);
+            color: #000000;
+            background: var(--gold-gradient);
+            font-weight: 600;
+        }
+
+        .menu-section {
+            padding: 60px 0 100px 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .dish-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dish-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(197, 168, 128, 0.05);
+        }
+
+        .dish-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .dish-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .dish-card:hover .dish-img {
+            transform: scale(1.05);
+        }
+
+        .dish-info {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .dish-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .dish-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 0.5px;
+        }
+
+        .dish-price {
+            color: var(--gold);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .dish-desc {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .cart-floating-trigger {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: var(--gold-gradient);
+            color: #000000;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: 0 10px 30px rgba(197, 168, 128, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: transform 0.2s;
+        }
+
+        .cart-floating-trigger:hover {
+            transform: scale(1.03);
+        }
+
+        .cart-badge-node {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.active-state {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .dish-peek-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            width: 90%;
+            max-width: 500px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-close-cross {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .peek-hero-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .peek-body {
+            padding: 30px;
+        }
+
+        .cart-drawer-card {
+            position: fixed;
+            top: 0;
+            right: -460px;
+            width: 100%;
+            max-width: 450px;
+            height: 100%;
+            background: var(--bg-surface);
+            border-left: 1px solid var(--border-color);
+            z-index: 2001;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            padding: 40px 30px;
+        }
+
+        .cart-drawer-card.active-state {
+            right: 0;
+        }
+
+        .cart-title-header {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .cart-items-feed {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .cart-item-node {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(197, 168, 128, 0.05);
+        }
+
+        .cart-item-meta h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-meta p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .qty-stepper-cluster {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid var(--border-color);
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .stepper-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            font-size: 1.1rem;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stepper-btn:hover {
+            color: var(--gold);
+        }
+
+        .cart-footer-summary {
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .table-assignment-input {
+            width: 100%;
+            padding: 14px;
+            background: #000000;
+            border: 1px solid var(--border-color);
+            color: #ffffff;
+            font-size: 0.95rem;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        .table-assignment-input:focus {
+            border-color: var(--gold);
+        }
+
+        .total-bill-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .total-price-val {
+            color: var(--gold);
+            font-size: 1.3rem;
+        }
+
+        .premium-btn {
+            width: 100%;
+            background: var(--gold-gradient);
+            color: #000000;
+            border: none;
+            padding: 16px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: opacity 0.2s;
+        }
+
+        .premium-btn:hover {
+            opacity: 0.9;
+        }
+
+        .footer-section {
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Toast notification configuration */
+        .toast-popup {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #111;
+            border: 1px solid var(--gold);
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 4px;
+            z-index: 9999;
+            font-size: 0.9rem;
+            display: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.8);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.3rem; }
+            .nav-links { display: none; }
+            .categories-container { justify-content: flex-start; padding: 0 20px; }
+            .cart-floating-trigger { bottom: 20px; right: 20px; padding: 12px 24px; font-size: 0.9rem; }
+        }
+    </style>
+    
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyB0dr4MePFWZa8reDJtQvSJ2ZP5XKh6ij4",
+            authDomain: "xyzhotel-25a7a.firebaseapp.com",
+            projectId: "xyzhotel-25a7a",
+            storageBucket: "xyzhotel-25a7a.firebasestorage.app",
+            messagingSenderId: "429577002228",
+            appId: "1:429577002228:web:0dc3d87b31e3325b25d2a1",
+            measurementId: "G-Z964MQ7220"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+    </script>
+</head>
+<body>
+
+    <div class="toast-popup" id="customToast">Item added to basket!</div>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo-nav">XYZ RESTAURANT</a>
+            <ul class="nav-links">
+                <li><a href="#">Menu</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <h1 class="hero-title">Culinary Perfection</h1>
+        <p class="hero-subtitle">Experience a sublime fusion of sophisticated atmospheres and sensory gastronomy engineered by world-class culinary artists.</p>
+    </section>
+
+    <nav class="categories-nav">
+        <div class="categories-container" id="categoryTabs"></div>
+    </nav>
+
+    <section class="menu-section">
+        <div class="container">
+            <div class="menu-grid" id="menuGridBox"></div>
+        </div>
+    </section>
+
+    <button class="cart-floating-trigger" onclick="toggleCartModal()">
+        <span>Order Basket</span>
+        <span class="cart-badge-node" id="cartCount">0</span>
+    </button>
+
+    <div class="modal-overlay" id="dishModalOverlay" onclick="closeDishModalViaBackdrop(event)">
+        <div class="dish-peek-card" id="dishModal">
+            <button class="modal-close-cross" onclick="closeDishModal()">&times;</button>
+            <img src="" alt="Dish Cover" id="modalDishImg" class="peek-hero-img">
+            <div class="peek-body">
+                <div class="dish-header">
+                    <h3 class="dish-name" id="modalDishName">Dish Title</h3>
+                    <span class="dish-price" id="modalDishPrice">&#8377;0</span>
+                </div>
+                <p class="dish-desc" id="modalDishDesc"></p>
+                <button class="premium-btn" onclick="addItemToCart()">Add To Order Basket</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="cartDrawerOverlay" onclick="closeCartDrawerViaBackdrop(event)">
+        <div class="cart-drawer-card" id="cartModalLayout">
+            <button class="modal-close-cross" onclick="toggleCartModal()">&times;</button>
+            <h3 class="cart-title-header">Your Culinary Selections</h3>
+            <div class="cart-items-feed" id="cartItemsList"></div>
+            <div class="cart-footer-summary">
+                <input type="text" class="table-assignment-input" id="tableNumBox" placeholder="Enter Table Number (e.g. 5)">
+                <div class="total-bill-row">
+                    <span>Total Amount:</span>
+                    <span class="total-price-val" id="cartTotalVal">&#8377;0</span>
+                </div>
+                <button class="premium-btn" onclick="sendFirebaseOrder()">Place Live Kitchen Order</button>
+            </div>
+        </div>
+    </div>
+
+<footer id="contact" class="footer-section">
+    <div class="container">
+        <p>&copy; 2026 XYZ 5-Star Restaurant Ecosystem. Developed with premium culinary precision.</p>
+    </div>
+</footer>
+
+<script>
+    const rawDishesPayload = [
+        { name: "Truffle Mushroom Risotto", price: 850, category: "Mains", desc: "Arborio rice slowly simmered with fresh black truffle paste, porcini mushroom reduction, and aged parmigiano-reggiano lace.", img: "https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?q=80&w=600&auto=format&fit=crop" },
+        { name: "Saffron Pan-Seared Salmon", price: 1250, category: "Mains", desc: "Crispy skin Atlantic salmon fillet rested atop a smooth bed of saffron-infused cream, baby asparagus spears, and blistered vine tomatoes.", img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=600&auto=format&fit=crop" },
+        { name: "Burrata Caprese Salad", price: 650, category: "Starters", desc: "Creamy artisanal Italian burrata cheese globe surrounded by heirloom tomato slices, fresh torn basil leaves, and micro-refined balsamic glaze drop ripples.", img: "https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?q=80&w=600&auto=format&fit=crop" },
+        { name: "Charred Octopus Tentacle", price: 950, category: "Starters", desc: "Slow-braised octopus tentacle finished over fire pits, served paired with a smoky Spanish paprika potato mousse and lime zest drizzle.", img: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=600&auto=format&fit=crop" },
+        { name: "Deconstructed Golden Opera", price: 500, category: "Desserts", desc: "Layers of espresso laced almond sponge sheet biscuit, dark chocolate ganache fluid gel, and coffee buttercream crowned under edible 24k gold foil flakes.", img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop" },
+        { name: "Madagascar Vanilla Bean Soufflé", price: 450, category: "Desserts", desc: "Artisanal oven puffed classic French soufflé infused with scraped organic vanilla orchid pods, served alongside a hot berry compote pourer.", img: "https://images.unsplash.com/photo-1579372786545-d24232daf58c?q=80&w=600&auto=format&fit=crop" },
+        { name: "Classic Smoked Old Fashioned", price: 550, category: "Beverages", desc: "A premium rye oak cask bourbon mix infusion sweetened with raw demerara reduction syrup and double dash aromatic orange bark bitters.", img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=600&auto=format&fit=crop" },
+        { name: "Hibiscus Botanical Infusion", price: 380, category: "Beverages", desc: "Cold brewed wild Egyptian hibiscus flower chalices layered beneath sparkling tonic reductions and pressed mint leaf oil sprays.", img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=600&auto=format&fit=crop" }
+    ];
+
+    let cart = [];
+    let currentCategorySelection = "ALL";
+    let currentModalDish = null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+        generateCategoryTabsStrip();
+        renderFilteredMenuGrid();
+    });
+
+    function showToast(msg) {
+        const t = document.getElementById('customToast');
+        t.innerText = msg;
+        t.style.display = 'block';
+        setTimeout(() => { t.style.display = 'none'; }, 2500);
+    }
+
+    function generateCategoryTabsStrip() {
+        const targetContainer = document.getElementById('categoryTabs');
+        const extractedUniqueCategories = ["ALL", ...new Set(rawDishesPayload.map(dish => dish.category))];
+        targetContainer.innerHTML = extractedUniqueCategories.map(cat => {
+            return `<button class="cat-btn ${cat === currentCategorySelection ? 'active' : ''}" onclick="applyCategoryFiltering('${cat}')">${cat}</button>`;
+        }).join('');
+    }
+
+    function applyCategoryFiltering(categoryKey) {
+        currentCategorySelection = categoryKey;
+        generateCategoryTabsStrip();
+        renderFilteredMenuGrid();
+    }
+
+    function renderFilteredMenuGrid() {
+        const box = document.getElementById('menuGridBox');
+        const processingSet = currentCategorySelection === "ALL" ? rawDishesPayload : rawDishesPayload.filter(item => item.category === currentCategorySelection);
+        box.innerHTML = processingSet.map(dish => `
+            <div class="dish-card" onclick="openDishDetailModal('${dish.name.replace(/'/g, "\\'")}')">
+                <div class="dish-img-wrapper">
+                    <img src="${dish.img}" class="dish-img" alt="${dish.name}">
+                </div>
+                <div class="dish-info">
+                    <div class="dish-header">
+                        <h3 class="dish-name">${dish.name}</h3>
+                        <span class="dish-price">&#8377;${dish.price}</span>
+                    </div>
+                    <p class="dish-desc">${dish.desc}</p>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function openDishDetailModal(dishIdentifier) {
+        const match = rawDishesPayload.find(d => d.name === dishIdentifier);
+        if(!match) return;
+        currentModalDish = match;
+        document.getElementById('modalDishName').innerText = match.name;
+        document.getElementById('modalDishPrice').innerHTML = `&#8377;${match.price}`;
+        document.getElementById('modalDishDesc').innerText = match.desc;
+        document.getElementById('modalDishImg').src = match.img;
+        document.getElementById('dishModalOverlay').classList.add('active-state');
+    }
+
+    function closeDishModal() {
+        document.getElementById('dishModalOverlay').classList.remove('active-state');
+        currentModalDish = null;
+    }
+
+    function closeDishModalViaBackdrop(e) {
+        if(e.target.id === 'dishModalOverlay') closeDishModal();
+    }
+
+    function toggleCartModal() {
+        const overlay = document.getElementById('cartDrawerOverlay');
+        const node = document.getElementById('cartModalLayout');
+        if (!overlay.classList.contains('active-state')) {
+            renderCartItems();
+            overlay.classList.add('active-state');
+            node.classList.add('active-state');
+        } else {
+            overlay.classList.remove('active-state');
+            node.classList.remove('active-state');
+        }
+    }
+
+    function closeCartDrawerViaBackdrop(e) {
+        if(e.target.id === 'cartDrawerOverlay') toggleCartModal();
+    }
+
+    function addItemToCart() {
+        if (!currentModalDish) return;
+        const foundItem = cart.find(item => item.name === currentModalDish.name);
+        if (foundItem) {
+            foundItem.quantity += 1;
+        } else {
+            cart.push({ name: currentModalDish.name, price: currentModalDish.price, quantity: 1 });
+        }
+        updateCartBadge();
+        closeDishModal();
+        showToast(`${currentModalDish.name} added to cart!`);
+    }
+
+    function adjustQty(name, amount) {
+        const item = cart.find(i => i.name === name);
+        if (!item) return;
+        item.quantity += amount;
+        if (item.quantity <= 0) {
+            cart = cart.filter(i => i.name !== name);
+        }
+        updateCartBadge();
+        renderCartItems();
+    }
+
+    function updateCartBadge() {
+        const totalCount = cart.reduce((total, item) => total + item.quantity, 0);
+        document.getElementById('cartCount').innerText = totalCount;
+    }
+
+    function renderCartItems() {
+        const listContainer = document.getElementById('cartItemsList');
+        const totalContainer = document.getElementById('cartTotalVal');
+        if (cart.length === 0) {
+            listContainer.innerHTML = `<p style="color: var(--text-secondary); font-size: 0.9rem; text-align:center; padding:30px 0;">Your basket is empty.</p>`;
+            totalContainer.innerHTML = `&#8377;0`;
+            return;
+        }
+        let dynamicHtml = "";
+        let finalBillTotal = 0;
+        cart.forEach(item => {
+            finalBillTotal += (item.price * item.quantity);
+            dynamicHtml += `
+                <div class="cart-item-node">
+                    <div class="cart-item-meta">
+                        <h4>${item.name}</h4>
+                        <p>&#8377;${item.price} &times; ${item.quantity}</p>
+                    </div>
+                    <div class="qty-stepper-cluster">
+                        <button class="stepper-btn" onclick="adjustQty('${item.name.replace(/'/g, "\\'")}', -1)">&minus;</button>
+                        <span style="font-size:0.95rem; font-weight:600;">${item.quantity}</span>
+                        <button class="stepper-btn" onclick="adjustQty('${item.name.replace(/'/g, "\\'")}', 1)">&plus;</button>
+                    </div>
+                </div>
+            `;
+        });
+        listContainer.innerHTML = dynamicHtml;
+        totalContainer.innerHTML = `&#8377;${finalBillTotal}`;
+    }
+
+    function sendFirebaseOrder() {
+        if (cart.length === 0) {
+            showToast("Basket khali hai!");
+            return;
+        }
+        const tableNum = document.getElementById('tableNumBox').value.trim();
+        if (!tableNum) {
+            showToast("Please enter Table Number!");
+            return;
+        }
+
+        const itemsArray = cart.map(item => ({
+            name: item.name,
+            price: Number(item.price),
+            quantity: Number(item.quantity),
+            total: Number(item.price * item.quantity)
+        }));
+
+        const finalBillTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+
+        db.collection("orders").add({
+            tableNumber: tableNum,
+            items: itemsArray,
+            grandTotal: Number(finalBillTotal),
+            status: "New",
+            timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        })
+        .then(() => {
+            showToast("Order Sent Live!");
+            cart = [];
+            updateCartBadge();
+            toggleCartModal();
+        })
+        .catch((error) => {
+            console.error(error);
+        });
+    }
+</script>
+</body>
+</html>
